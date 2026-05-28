@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 
@@ -34,15 +33,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" suppressHydrationWarning>
-      <body className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}>
-        {children}
+      <head>
         {/* Umami analytics — self-host souverain (analytics.tetardtek.com) */}
-        <Script
+        <script
           defer
           src="https://analytics.tetardtek.com/script.js"
           data-website-id="b58218e3-2a89-4d04-b1fa-5b6f21bd637b"
-          strategy="afterInteractive"
         />
+      </head>
+      <body className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}>
+        {children}
       </body>
     </html>
   )
