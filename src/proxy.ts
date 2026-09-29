@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 
 const PROTECTED = ['/admin/dashboard', '/api/admin']
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const isProtected = PROTECTED.some((p) => req.nextUrl.pathname.startsWith(p))
   if (!isProtected) return NextResponse.next()
 
