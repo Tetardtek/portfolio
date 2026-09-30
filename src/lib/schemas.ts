@@ -50,12 +50,30 @@ export const BrainFeatureSchema = z.object({
 
 export const BrainFeaturesSchema = z.array(BrainFeatureSchema)
 
-export const BrainMilestoneSchema = z.object({
-  date: z.string().min(1),
-  label: BilingualSchema,
-})
+// PTF-16 — /recit.json de brain-story. Validé avant d'être servi : un récit mal formé
+// ne s'affiche pas (la route répond 502), plutôt que de casser la page.
+const LienSchema = BilingualSchema.extend({ fr: z.string().url(), en: z.string().url() })
 
-export const BrainMilestonesSchema = z.array(BrainMilestoneSchema)
+export const RecitSchema = z.object({
+  version: z.literal(1),
+  site: z.string().url(),
+  chiffres: z.object({
+    date: z.string().min(1),
+    commits: z.number().int().nonnegative(),
+    agents: z.number().int().nonnegative(),
+    jours: z.number().int().nonnegative(),
+    machines: z.number().int().nonnegative(),
+  }),
+  chapitres: z.number().int().nonnegative(),
+  saisons: z.array(z.object({
+    num: z.number().int(),
+    periode: BilingualSchema,
+    dit: BilingualSchema,
+    chapitres: z.number().int().nonnegative(),
+    dernier: z.object({ titre: BilingualSchema, date: BilingualSchema, lien: LienSchema }).nullable(),
+  })).min(1),
+  liens: LienSchema,
+})
 
 export const ContactSchema = z.object({
   name: z.string().min(1).max(100),
