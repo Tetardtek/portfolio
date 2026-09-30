@@ -45,9 +45,28 @@ export interface BrainFeature {
   desc: { fr: string; en: string }
 }
 
-export interface BrainMilestone {
-  date: string
-  label: { fr: string; en: string }
+// PTF-16 — le récit du brain vient de story.tetardtek.com/recit.json (brain-story),
+// plus d'une liste saisie à la main : les « milestones » s'étaient arrêtées au 7 avril.
+export interface Bilingue {
+  fr: string
+  en: string
+}
+
+export interface RecitSaison {
+  num: number
+  periode: Bilingue
+  dit: Bilingue
+  chapitres: number
+  dernier: { titre: Bilingue; date: Bilingue; lien: Bilingue } | null
+}
+
+export interface Recit {
+  version: number
+  site: string
+  chiffres: { date: string; commits: number; agents: number; jours: number; machines: number }
+  chapitres: number
+  saisons: RecitSaison[]
+  liens: Bilingue
 }
 
 export type Theme = 'dark' | 'light'
