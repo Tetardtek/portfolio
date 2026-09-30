@@ -20,7 +20,18 @@ interface Props {
     formation_label: string
     formation_toggle: string
     formation_hide: string
+    archived: string
   }
+}
+
+// PTF-16 — un projet archivé reste affiché (la preuve de ce qui a été construit),
+// marqué, sans lien de démo mort.
+function ArchivedBadge({ label }: { label: string }) {
+  return (
+    <span className="ml-2 align-middle px-2 py-0.5 rounded-full border border-border text-muted font-mono text-[10px] uppercase tracking-wider">
+      {label}
+    </span>
+  )
 }
 
 function FeaturedCard({ project, t, lang, stack, large }: { project: Project; t: Props['t']; lang: Lang; stack: Technology[]; large?: boolean }) {
@@ -56,7 +67,10 @@ function FeaturedCard({ project, t, lang, stack, large }: { project: Project; t:
 
       {/* Content */}
       <div className="flex flex-col flex-1 gap-3 p-5">
-        <h3 className="font-mono font-bold text-pink text-lg leading-tight">{project.title}</h3>
+        <h3 className="font-mono font-bold text-pink text-lg leading-tight">
+          {project.title}
+          {project.archived && <ArchivedBadge label={t.archived} />}
+        </h3>
         <p className="text-muted text-sm leading-relaxed flex-1">{project.description[lang]}</p>
 
         {/* Technos */}
@@ -64,14 +78,16 @@ function FeaturedCard({ project, t, lang, stack, large }: { project: Project; t:
 
         {/* Links */}
         <div className="flex gap-3 pt-1">
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 text-center py-2 rounded-btn font-semibold text-sm text-white hover:opacity-90 transition-opacity bg-gradient-vc"
-          >
-            {t.demo}
-          </a>
+          {project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 text-center py-2 rounded-btn font-semibold text-sm text-white hover:opacity-90 transition-opacity bg-gradient-vc"
+            >
+              {t.demo}
+            </a>
+          )}
           {project.github && (
             <a
               href={project.github}
@@ -82,26 +98,28 @@ function FeaturedCard({ project, t, lang, stack, large }: { project: Project; t:
               {t.code}
             </a>
           )}
-          <motion.button
-            onClick={handleCopy}
-            className="px-3 py-2 rounded-btn border border-border text-muted hover:border-cyan hover:text-cyan text-sm transition-colors shrink-0"
-            whileTap={{ scale: 0.9 }}
-            aria-label="Copier le lien"
-            title="Copier le lien"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={copied ? 'check' : 'copy'}
-                initial={{ opacity: 0, scale: 0.7 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.7 }}
-                transition={{ duration: 0.15 }}
-                className="block"
-              >
-                {copied ? '✓' : '⎘'}
-              </motion.span>
-            </AnimatePresence>
-          </motion.button>
+          {project.link && (
+            <motion.button
+              onClick={handleCopy}
+              className="px-3 py-2 rounded-btn border border-border text-muted hover:border-cyan hover:text-cyan text-sm transition-colors shrink-0"
+              whileTap={{ scale: 0.9 }}
+              aria-label="Copier le lien"
+              title="Copier le lien"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={copied ? 'check' : 'copy'}
+                  initial={{ opacity: 0, scale: 0.7 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.7 }}
+                  transition={{ duration: 0.15 }}
+                  className="block"
+                >
+                  {copied ? '✓' : '⎘'}
+                </motion.span>
+              </AnimatePresence>
+            </motion.button>
+          )}
         </div>
       </div>
     </motion.article>
@@ -129,7 +147,10 @@ function CompactCard({ project, t, lang, stack, delay }: { project: Project; t: 
 
         {/* Infos */}
         <div className="flex-1 min-w-0">
-          <h4 className="font-mono font-semibold text-text text-sm truncate">{project.title}</h4>
+          <h4 className="font-mono font-semibold text-text text-sm truncate">
+            {project.title}
+            {project.archived && <ArchivedBadge label={t.archived} />}
+          </h4>
           <div className="mt-1.5">
             <TechBadgeList techno={project.techno} stack={stack} max={4} size="sm" />
           </div>
@@ -137,12 +158,14 @@ function CompactCard({ project, t, lang, stack, delay }: { project: Project; t: 
 
         {/* Links + chevron */}
         <div className="flex items-center gap-2 shrink-0">
-          <a href={project.link} target="_blank" rel="noopener noreferrer"
-            className="px-3 py-1 rounded-btn text-xs font-mono text-white hover:opacity-90 transition-opacity bg-gradient-vc"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {t.demo}
-          </a>
+          {project.link && (
+            <a href={project.link} target="_blank" rel="noopener noreferrer"
+              className="px-3 py-1 rounded-btn text-xs font-mono text-white hover:opacity-90 transition-opacity bg-gradient-vc"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {t.demo}
+            </a>
+          )}
           {project.github && (
             <a href={project.github} target="_blank" rel="noopener noreferrer"
               className="px-3 py-1 rounded-btn border border-border text-xs font-mono text-muted hover:border-purple hover:text-purple transition-colors"

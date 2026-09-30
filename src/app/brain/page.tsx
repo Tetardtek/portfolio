@@ -46,20 +46,12 @@ export default function BrainPage() {
             </p>
             <div className="flex flex-wrap justify-center gap-3 mt-8">
               <a
-                href="https://brain.tetardtek.com/ui/"
+                href="https://story.tetardtek.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 rounded-card font-semibold text-white text-sm transition-opacity hover:opacity-90 bg-gradient-vc"
               >
                 {t.brain.cta_demo}
-              </a>
-              <a
-                href="https://brain.tetardtek.com/ui/docs.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3 rounded-card font-semibold border border-border text-muted text-sm hover:border-purple hover:text-purple transition-colors"
-              >
-                {t.brain.cta_docs}
               </a>
               <a
                 href="https://github.com/Tetardtek/Cortex-Template"

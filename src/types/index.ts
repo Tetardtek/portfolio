@@ -15,6 +15,8 @@ export interface Project {
   github: string
   featured?: boolean
   spotlight?: boolean
+  /** PTF-16 — n'existe plus en ligne : reste affiché, marqué, sans lien de démo */
+  archived?: boolean
   category?: ProjectCategory
 }
 
