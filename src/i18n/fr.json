@@ -18,8 +18,7 @@
     "title": "The Brain",
     "description": "Un système où mes agents IA se souviennent de chaque session, chaque décision, chaque ligne de code. Self-hosted, versionné, distribuable.",
     "cta": "En savoir plus",
-    "cta_demo": "Vitrine",
-    "cta_docs": "Documentation",
+    "cta_demo": "Le récit",
     "cta_github": "Template GitHub"
   },
   "projects": {
@@ -31,7 +30,8 @@
     "ecosystem_label": "Écosystème",
     "formation_label": "Projets de formation",
     "formation_toggle": "Voir mes projets de formation",
-    "formation_hide": "Masquer"
+    "formation_hide": "Masquer",
+    "archived": "Archivé"
   },
   "stack": {
     "title": "Stack",

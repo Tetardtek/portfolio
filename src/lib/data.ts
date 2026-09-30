@@ -14,6 +14,7 @@ interface ProjectRow extends RowDataPacket {
   github: string
   featured: number
   spotlight: number
+  archived: number
   category: ProjectCategory
   sort_order: number
 }
@@ -49,6 +50,7 @@ export async function getProjects(): Promise<Project[]> {
     github: r.github,
     featured: !!r.featured,
     spotlight: !!r.spotlight,
+    archived: !!r.archived,
     category: r.category,
   }))
 }
@@ -65,9 +67,9 @@ export async function saveProjects(projects: Project[]): Promise<void> {
     for (let i = 0; i < projects.length; i++) {
       const p = projects[i]
       await conn.query(
-        `INSERT INTO projects (id, title, description_fr, description_en, img, link, github, featured, spotlight, category, sort_order)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [p.id, p.title, p.description.fr, p.description.en, p.img, p.link, p.github, p.featured ?? false, p.spotlight ?? false, p.category ?? 'ecosystem', i]
+        `INSERT INTO projects (id, title, description_fr, description_en, img, link, github, featured, spotlight, archived, category, sort_order)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [p.id, p.title, p.description.fr, p.description.en, p.img, p.link, p.github, p.featured ?? false, p.spotlight ?? false, p.archived ?? false, p.category ?? 'ecosystem', i]
       )
       for (let j = 0; j < p.techno.length; j++) {
         await conn.query(
