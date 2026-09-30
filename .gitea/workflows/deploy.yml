@@ -70,14 +70,14 @@ jobs:
       - name: Déployer
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          date -u +%s > "$RUNNER_TEMP/debut"
+          echo "DEBUT=$(date -u +%s)" >> "$GITHUB_ENV"
           cd "$DEST"
           docker compose up -d --build --force-recreate
 
       - name: Vérifier en ligne
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          debut=$(cat "$RUNNER_TEMP/debut")
+          debut="$DEBUT"
           demarre=$(date -u -d "$(docker inspect -f '{{.State.StartedAt}}' "$CONTAINER")" +%s)
           [ "$demarre" -ge "$debut" ] || { echo "le container n'a pas redémarré pendant ce run"; exit 1; }
           for i in $(seq 1 30); do

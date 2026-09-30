@@ -38,4 +38,3 @@ jobs:
       - name: Build
         run: npm run build
 
-  # ── Job 2 : déploiement SSH sur le VPS (uniquement sur push main) ─────────
