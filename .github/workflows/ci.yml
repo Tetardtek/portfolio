@@ -1,4 +1,6 @@
-name: CI/CD — Lint, Build & Deploy
+# GitHub est la vitrine : il vérifie, il ne déploie plus. La prod se déploie depuis
+# Gitea (.gitea/workflows/deploy.yml) — PTF-6, tranché le 29/09.
+name: CI — Lint, Test & Build
 
 on:
   push:
@@ -36,22 +38,3 @@ jobs:
       - name: Build
         run: npm run build
 
-  # ── Job 2 : déploiement SSH sur le VPS (uniquement sur push main) ─────────
-  deploy:
-    name: Deploy to VPS
-    runs-on: ubuntu-latest
-    needs: lint-and-build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-
-    steps:
-      - name: Deploy via SSH
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          script: |
-            cd /home/tetardtek/github/portfolio-v2
-            git pull origin main
-            docker compose down
-            docker compose up -d --build
