@@ -8,14 +8,15 @@
 # fait à la main. Ici chaque `run:` tourne en `bash -e`, et un run vert veut dire
 # « déployé » : l'étape « Vérifier en ligne » le prouve, ou rougit.
 #
-# Une PR vers main (ou vers une branche d'avance nuit/*) vérifie, sans rien publier.
+# Une PR vers main ou vers dev/autonome (le travail sans Kevin, BRAIN-079) vérifie,
+# sans rien publier.
 name: Vérifier et déployer
 
 on:
   push:
     branches: [main]
   pull_request:
-    branches: [main, 'nuit/**']
+    branches: [main, dev/autonome]
 
 jobs:
   verifier-et-deployer:
@@ -63,6 +64,22 @@ jobs:
             --exclude=.git/ --exclude=.env.local --exclude=public/assets/cv/ \
             --exclude=node_modules/ --exclude=.next/ \
             ./ "$DEST/"
+
+      # PTF-14 — le retour arrière vise le déploiement d'avant, pas une image de mai.
+      # On tague l'image du container QUI TOURNE (son ID réel, pas `latest`) avant de
+      # construire la nouvelle. Revenir en arrière :
+      #   docker tag portfolio-v2-portfolio:precedente portfolio-v2-portfolio:latest
+      #   cd $DEST && docker compose up -d --force-recreate
+      # Une seule image gardée (tranché par Kevin le 30/09).
+      - name: Garder l'image en place (retour arrière)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if img=$(docker inspect -f '{{.Image}}' "$CONTAINER" 2>/dev/null); then
+            docker tag "$img" portfolio-v2-portfolio:precedente
+            echo "retour arrière : portfolio-v2-portfolio:precedente = ${img:7:12}"
+          else
+            echo "aucun container $CONTAINER en marche : rien à garder"
+          fi
 
       # Pas de `down` : l'image se construit pendant que l'ancien container sert
       # encore, puis compose bascule. --force-recreate : le container redémarre
