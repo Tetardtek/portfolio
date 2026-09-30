@@ -1,0 +1,90 @@
+# PTF-6 — la prod se déploie depuis Gitea (tranché le 29/09) ; GitHub reste la vitrine.
+#
+# Le runner tourne SUR le VPS (label vps-runner, en root) : pas de SSH, pas de secret.
+# Le pattern est celui de brain-story (BS-16).
+#
+# Pourquoi il remplace le job SSH de GitHub : le 28/05, deux runs « Deploy » y sont
+# sortis verts sans avoir tiré le code (reflog du clone VPS) — le déploiement a été
+# fait à la main. Ici chaque `run:` tourne en `bash -e`, et un run vert veut dire
+# « déployé » : l'étape « Vérifier en ligne » le prouve, ou rougit.
+#
+# Une PR vers main (ou vers une branche d'avance nuit/*) vérifie, sans rien publier.
+name: Vérifier et déployer
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main, 'nuit/**']
+
+jobs:
+  verifier-et-deployer:
+    runs-on: vps-runner
+    env:
+      # Le dossier de build de la prod : il porte .env.local et le CV (volume), que
+      # le dépôt n'a pas. Le code y arrive par rsync (option B de PTF-6).
+      DEST: /home/tetardtek/github/portfolio-v2
+      CONTAINER: portfolio-v2
+      HEALTH: http://127.0.0.1:3000/api/health
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer
+        run: npm ci
+
+      - name: Audit des dépendances de prod
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      # Avant tout rsync --delete : un dossier qui n'est pas celui de la prod, ou qui
+      # a perdu son env, ne reçoit rien.
+      - name: Vérifier la cible
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          test -d "$DEST" || { echo "dossier de build absent : $DEST"; exit 1; }
+          test -f "$DEST/.env.local" || { echo ".env.local absent de $DEST — rien ne part"; exit 1; }
+          test -f "$DEST/docker-compose.yml" || { echo "docker-compose.yml absent de $DEST"; exit 1; }
+
+      # Exclus : ce que le dépôt n'a pas et que la prod garde (l'env, le CV), le .git
+      # du dossier (reliquat de l'ancien pull), et les artefacts de ce runner.
+      # Un fichier exclu n'est jamais supprimé par --delete (pas de --delete-excluded).
+      - name: Copier le code
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          rsync -a --delete --chown=tetardtek:tetardtek \
+            --exclude=.git/ --exclude=.env.local --exclude=public/assets/cv/ \
+            --exclude=node_modules/ --exclude=.next/ \
+            ./ "$DEST/"
+
+      # Pas de `down` : l'image se construit pendant que l'ancien container sert
+      # encore, puis compose bascule. --force-recreate : le container redémarre
+      # toujours, pour que la vérification qui suit ne lise jamais l'ancien.
+      - name: Déployer
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          echo "DEBUT=$(date -u +%s)" >> "$GITHUB_ENV"
+          cd "$DEST"
+          docker compose up -d --build --force-recreate
+
+      - name: Vérifier en ligne
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          debut="$DEBUT"
+          demarre=$(date -u -d "$(docker inspect -f '{{.State.StartedAt}}' "$CONTAINER")" +%s)
+          [ "$demarre" -ge "$debut" ] || { echo "le container n'a pas redémarré pendant ce run"; exit 1; }
+          for i in $(seq 1 30); do
+            if curl -sf "$HEALTH" | grep -q '"status":"ok"'; then
+              echo "health ok après ${i} essai(s) — déployé : ${GITHUB_SHA}"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "health KO après 60 s"; docker logs --tail 30 "$CONTAINER"; exit 1

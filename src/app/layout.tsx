@@ -33,14 +33,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" suppressHydrationWarning>
-      <head>
-        {/* Umami analytics — self-host souverain (analytics.tetardtek.com) */}
-        <script
-          defer
-          src="https://analytics.tetardtek.com/script.js"
-          data-website-id="b58218e3-2a89-4d04-b1fa-5b6f21bd637b"
-        />
-      </head>
       <body className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}>
         {children}
       </body>
