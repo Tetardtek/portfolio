@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "site": "https://story.tetardtek.com",
+  "chiffres": {
+    "date": "2026-09-29",
+    "commits": 2563,
+    "agents": 74,
+    "jours": 202,
+    "machines": 2
+  },
+  "chapitres": 23,
+  "saisons": [
+    {
+      "num": 1,
+      "periode": {
+        "fr": "12 mars → 1er avril 2026",
+        "en": "March 12 → April 1, 2026"
+      },
+      "dit": {
+        "fr": "le brain naît, se protège, se distribue, prend la parole",
+        "en": "the brain is born, protects itself, spreads, finds its voice"
+      },
+      "chapitres": 15,
+      "dernier": {
+        "titre": {
+          "fr": "Le brain prend la parole",
+          "en": "The brain speaks up"
+        },
+        "date": {
+          "fr": "29 mars – 1er avril 2026",
+          "en": "March 29 – April 1, 2026"
+        },
+        "lien": {
+          "fr": "https://story.tetardtek.com/story/chapitre-15-le-brain-prend-la-parole",
+          "en": "https://story.tetardtek.com/en/story/chapitre-15-le-brain-prend-la-parole"
+        }
+      }
+    },
+    {
+      "num": 2,
+      "periode": {
+        "fr": "avril → septembre 2026",
+        "en": "April → September 2026"
+      },
+      "dit": {
+        "fr": "le brain sert, puis se refait — Myéline",
+        "en": "the brain serves, then remakes itself — Myéline"
+      },
+      "chapitres": 7,
+      "dernier": {
+        "titre": {
+          "fr": "La migration et le fork",
+          "en": "The migration and the fork"
+        },
+        "date": {
+          "fr": "26 – 28 septembre 2026",
+          "en": "September 26 – 28, 2026"
+        },
+        "lien": {
+          "fr": "https://story.tetardtek.com/story/chapitre-22-la-migration-et-le-fork",
+          "en": "https://story.tetardtek.com/en/story/chapitre-22-la-migration-et-le-fork"
+        }
+      }
+    },
+    {
+      "num": 3,
+      "periode": {
+        "fr": "à partir du 28 septembre 2026",
+        "en": "from September 28, 2026"
+      },
+      "dit": {
+        "fr": "ce qui se prépare",
+        "en": "what is being prepared"
+      },
+      "chapitres": 1,
+      "dernier": {
+        "titre": {
+          "fr": "Le brain relit son histoire",
+          "en": "The brain rereads its history"
+        },
+        "date": {
+          "fr": "28 – 29 septembre 2026",
+          "en": "September 28 – 29, 2026"
+        },
+        "lien": {
+          "fr": "https://story.tetardtek.com/story/chapitre-23-le-brain-relit-son-histoire",
+          "en": "https://story.tetardtek.com/en/story/chapitre-23-le-brain-relit-son-histoire"
+        }
+      }
+    }
+  ],
+  "liens": {
+    "fr": "https://story.tetardtek.com/story",
+    "en": "https://story.tetardtek.com/en/story"
+  }
+}

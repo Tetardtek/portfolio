@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { Navbar } from '@/components/sections/Navbar'
 import { Footer } from '@/components/sections/Footer'
 import { BackToTop } from '@/components/ui/BackToTop'
-import type { Lang, BrainFeature, BrainMilestone } from '@/types'
+import type { Lang, BrainFeature, Recit } from '@/types'
 import fr from '@/i18n/fr.json'
 import en from '@/i18n/en.json'
 
@@ -15,12 +15,13 @@ const translations = { fr, en }
 export default function BrainPage() {
   const [lang, setLang] = useState<Lang>('fr')
   const [features, setFeatures] = useState<BrainFeature[]>([])
-  const [milestones, setMilestones] = useState<BrainMilestone[]>([])
+  const [recit, setRecit] = useState<Recit | null>(null)
   const t = translations[lang]
 
   useEffect(() => {
     fetch('/api/brain/features').then(r => r.json()).then(setFeatures)
-    fetch('/api/brain/milestones').then(r => r.json()).then(setMilestones)
+    // PTF-16 — le récit vient de brain-story ; s'il est indisponible, la section ne s'affiche pas
+    fetch('/api/brain/recit').then(r => (r.ok ? r.json() : null)).then(setRecit).catch(() => setRecit(null))
   }, [])
 
   return (
@@ -93,26 +94,50 @@ export default function BrainPage() {
           </section>
         )}
 
-        {/* Timeline */}
-        {milestones.length > 0 && (
+        {/* Le récit — PTF-16 : tenu par brain-story (story.tetardtek.com), plus saisi à la main */}
+        {recit && (
           <section className="px-6 max-w-3xl mx-auto py-16">
             <motion.h2
-              className="text-2xl font-bold text-text text-center mb-10"
+              className="text-2xl font-bold text-text text-center mb-3"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
             >
-              {lang === 'fr' ? 'Milestones récents' : 'Recent milestones'}
+              {lang === 'fr' ? 'Le récit' : 'The story'}
             </motion.h2>
+            <p className="text-center text-muted text-sm mb-10">
+              {lang === 'fr'
+                ? `${recit.chapitres} chapitres, racontés depuis les commits`
+                : `${recit.chapitres} chapters, told from the commits`}
+            </p>
 
+            {/* Les chiffres — ceux de brain-story, vérifiés contre git par sa CI */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+              {([
+                [recit.chiffres.commits, lang === 'fr' ? 'commits' : 'commits'],
+                [recit.chiffres.agents, lang === 'fr' ? 'agents' : 'agents'],
+                [recit.chiffres.jours, lang === 'fr' ? 'jours' : 'days'],
+                [recit.chiffres.machines, lang === 'fr' ? 'machines' : 'machines'],
+              ] as const).map(([valeur, libelle]) => (
+                <div key={libelle} className="glass p-4 text-center">
+                  <div className="font-mono font-bold text-pink text-2xl">
+                    {valeur.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')}
+                  </div>
+                  <div className="text-muted text-xs mt-1">{libelle}</div>
+                </div>
+              ))}
+            </div>
+            <p className="text-center text-muted text-xs -mt-8 mb-12">
+              {lang === 'fr' ? `au ${recit.chiffres.date}` : `as of ${recit.chiffres.date}`}
+            </p>
+
+            {/* Les saisons */}
             <div className="relative">
-              {/* Vertical line */}
               <div className="absolute left-4 top-0 bottom-0 w-px bg-border" />
-
-              <div className="flex flex-col gap-6">
-                {milestones.map((item, i) => (
+              <div className="flex flex-col gap-8">
+                {recit.saisons.map((s, i) => (
                   <motion.div
-                    key={i}
+                    key={s.num}
                     className="flex items-start gap-4 pl-10 relative"
                     initial={{ opacity: 0, x: -16 }}
                     whileInView={{ opacity: 1, x: 0 }}
@@ -124,12 +149,35 @@ export default function BrainPage() {
                       style={{ background: 'var(--surface)' }}
                     />
                     <div>
-                      <span className="font-mono text-xs text-cyan">{item.date}</span>
-                      <p className="text-text text-sm mt-0.5">{item.label[lang]}</p>
+                      <span className="font-mono text-xs text-cyan">
+                        {lang === 'fr' ? `Saison ${s.num}` : `Season ${s.num}`} — {s.periode[lang]}
+                      </span>
+                      <p className="text-text text-sm mt-0.5">{s.dit[lang]}</p>
+                      {s.dernier && (
+                        <a
+                          href={s.dernier.lien[lang]}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block mt-1 text-xs text-muted hover:text-purple transition-colors"
+                        >
+                          {lang === 'fr' ? 'Dernier chapitre' : 'Latest chapter'} : {s.dernier.titre[lang]} →
+                        </a>
+                      )}
                     </div>
                   </motion.div>
                 ))}
               </div>
+            </div>
+
+            <div className="text-center mt-12">
+              <a
+                href={recit.liens[lang]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 rounded-card font-semibold text-white text-sm transition-opacity hover:opacity-90 bg-gradient-vc"
+              >
+                {lang === 'fr' ? 'Lire le récit' : 'Read the story'}
+              </a>
             </div>
           </section>
         )}
