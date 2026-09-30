@@ -10,7 +10,6 @@ interface Props {
     cta: string
     cta_github: string
     cta_demo: string
-    cta_docs: string
   }
 }
 

@@ -51,6 +51,7 @@ export function ProjectsTab({ projects, stack, selectedIdx, descLang, setProject
       github: '',
       featured: false,
       spotlight: false,
+      archived: false,
       category: 'ecosystem',
     }])
     setSelectedIdx(newIdx)
@@ -189,6 +190,10 @@ export function ProjectsTab({ projects, stack, selectedIdx, descLang, setProject
               <label className={`flex items-center gap-2 font-mono text-xs cursor-pointer ${selected.featured ? 'text-cyan' : 'text-border pointer-events-none'}`}>
                 <input type="radio" name="spotlight" checked={selected.spotlight ?? false} disabled={!selected.featured} onChange={() => setSpotlight(selectedIdx)} className="accent-cyan" />
                 ★ Spotlight
+              </label>
+              <label className="flex items-center gap-2 font-mono text-xs text-muted cursor-pointer">
+                <input type="checkbox" checked={selected.archived ?? false} onChange={(e) => updateProject(selectedIdx, 'archived', e.target.checked)} className="accent-purple" />
+                Archivé (n&apos;existe plus en ligne)
               </label>
             </div>
 

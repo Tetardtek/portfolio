@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS projects (
   github VARCHAR(255) NOT NULL DEFAULT '',
   featured BOOLEAN NOT NULL DEFAULT FALSE,
   spotlight BOOLEAN NOT NULL DEFAULT FALSE,
+  archived BOOLEAN NOT NULL DEFAULT FALSE,
   category ENUM('ecosystem', 'tool', 'formation') NOT NULL DEFAULT 'ecosystem',
   sort_order INT NOT NULL DEFAULT 0
 ) ENGINE=InnoDB;

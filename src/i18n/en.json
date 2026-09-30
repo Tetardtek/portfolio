@@ -18,8 +18,7 @@
     "title": "The Brain",
     "description": "A system where my AI agents remember every session, every decision, every line of code. Self-hosted, versioned, distributable.",
     "cta": "Learn more",
-    "cta_demo": "Live demo",
-    "cta_docs": "Documentation",
+    "cta_demo": "The story",
     "cta_github": "GitHub Template"
   },
   "projects": {
@@ -31,7 +30,8 @@
     "ecosystem_label": "Ecosystem",
     "formation_label": "Training projects",
     "formation_toggle": "See my training projects",
-    "formation_hide": "Hide"
+    "formation_hide": "Hide",
+    "archived": "Archived"
   },
   "stack": {
     "title": "Stack",
