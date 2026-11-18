@@ -143,7 +143,7 @@ export function InfraTab({ infra, stack, selectedServiceIdx, descLang, setInfra,
                 </div>
                 <div className="col-span-2">
                   <label className="label-xs">URL icône</label>
-                  <input className={input} placeholder="https://cdn.jsdelivr.net/..." value={infra.services[selectedServiceIdx].img} onChange={(e) => updateService(selectedServiceIdx, 'img', e.target.value)} />
+                  <input className={input} placeholder="/assets/icons/nom.svg" value={infra.services[selectedServiceIdx].img} onChange={(e) => updateService(selectedServiceIdx, 'img', e.target.value)} />
                   {infra.services[selectedServiceIdx].img && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={infra.services[selectedServiceIdx].img} alt="" className="mt-2 w-8 h-8 object-contain" />

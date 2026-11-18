@@ -88,7 +88,7 @@ describe('ProjectsSchema', () => {
 // ── TechnologySchema ─────────────────────────────────────────────────────────
 
 describe('TechnologySchema', () => {
-  const valid = { name: 'React', img: 'https://cdn.example.com/react.svg', category: 'framework' }
+  const valid = { name: 'React', img: '/assets/icons/react.svg', category: 'framework' }
 
   it('accepte une techno valide', () => {
     expect(TechnologySchema.safeParse(valid).success).toBe(true)
@@ -119,7 +119,7 @@ describe('InfrastructureSchema', () => {
       {
         name: 'n8n',
         description: { fr: 'Automatisation', en: 'Automation' },
-        img: 'https://cdn.example.com/n8n.svg',
+        img: '/assets/icons/n8n.svg',
         url: 'https://n8n.tetardtek.com',
       },
     ],

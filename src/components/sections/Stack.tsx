@@ -67,12 +67,14 @@ export function Stack({ stack, techCounts, t }: Props) {
                   whileHover={{ y: -4, scale: 1.05, boxShadow: '0 0 16px rgba(255,121,198,0.35)', borderColor: 'rgba(255,121,198,0.5)' }}
                 >
                   <div className="relative w-8 h-8 shrink-0">
-                    <Image
-                      src={tech.img}
-                      alt={tech.name}
-                      fill
-                      className="object-contain tech-icon"
-                    />
+                    {tech.img && (
+                      <Image
+                        src={tech.img}
+                        alt={tech.name}
+                        fill
+                        className="object-contain tech-icon"
+                      />
+                    )}
                   </div>
                   <span className="font-mono text-xs text-muted text-center leading-tight group-hover:text-text transition-colors">
                     {tech.name}

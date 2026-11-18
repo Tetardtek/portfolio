@@ -1,4 +1,8 @@
 import { z } from 'zod'
+import { estImageDuSite, MESSAGE_IMAGE } from './images'
+
+// PTF-23 — une image saisie dans le dashboard est un chemin du site, jamais une adresse tierce.
+const ImageSchema = z.string().refine(estImageDuSite, { message: MESSAGE_IMAGE })
 
 const BilingualSchema = z.object({
   fr: z.string(),
@@ -10,7 +14,7 @@ export const ProjectSchema = z.object({
   title: z.string().min(1),
   description: BilingualSchema,
   techno: z.array(z.string()),
-  img: z.string(),
+  img: ImageSchema,
   link: z.string(),
   github: z.string(),
   featured: z.boolean().optional(),
@@ -23,7 +27,7 @@ export const ProjectsSchema = z.array(ProjectSchema)
 
 export const TechnologySchema = z.object({
   name: z.string().min(1),
-  img: z.string(),
+  img: ImageSchema,
   category: z.string().min(1),
 })
 
@@ -33,7 +37,7 @@ export const InfraServiceSchema = z.object({
   name: z.string().min(1),
   description: BilingualSchema,
   url: z.string().optional(),
-  img: z.string(),
+  img: ImageSchema,
 })
 
 export const InfrastructureSchema = z.object({
