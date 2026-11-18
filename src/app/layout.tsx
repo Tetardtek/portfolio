@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
+import { SITE_URL } from '@/lib/seo'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -13,6 +14,7 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'Kevin Turnaco — Développeur web full-stack',
   description: 'Portfolio de Kevin Turnaco, développeur web full-stack autodidacte passionné de DevOps et Linux.',
   keywords: ['développeur web', 'full-stack', 'React', 'Next.js', 'TypeScript', 'DevOps'],
@@ -24,6 +26,7 @@ export const metadata: Metadata = {
     siteName: 'Kevin Turnaco',
     type: 'website',
   },
+  twitter: { card: 'summary_large_image' },
 }
 
 export default function RootLayout({
