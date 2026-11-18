@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { sendContactEmail } from '@/lib/mail'
-import { rateLimit } from '@/lib/rateLimit'
+import { rateLimit, ipDuVisiteur } from '@/lib/rateLimit'
 import { ContactSchema } from '@/lib/schemas'
 
 // 5 messages max par IP toutes les 15 minutes
 const LIMIT = { windowMs: 15 * 60 * 1000, max: 5 }
 
 export async function POST(req: NextRequest) {
-  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
+  const ip = ipDuVisiteur(req.headers)
   const { allowed, resetAt } = rateLimit(ip, LIMIT)
 
   if (!allowed) {
