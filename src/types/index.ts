@@ -39,12 +39,6 @@ export interface Infrastructure {
   services: InfraService[]
 }
 
-export interface BrainFeature {
-  icon: string
-  title: { fr: string; en: string }
-  desc: { fr: string; en: string }
-}
-
 // PTF-16 — le récit du brain vient de story.tetardtek.com/recit.json (brain-story),
 // plus d'une liste saisie à la main : les « milestones » s'étaient arrêtées au 7 avril.
 export interface Bilingue {

@@ -1,6 +1,6 @@
 // PTF-25 — la page /brain : une courte présentation (trois paragraphes) puis le récit de brain-story.
 // Plus de cartes saisies en base, plus aucun chiffre saisi à la main dans le texte.
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import fr from '@/i18n/fr.json'
 import en from '@/i18n/en.json'
@@ -36,6 +36,14 @@ describe('la page', () => {
   it('ne lit plus les cartes saisies en base', () => {
     expect(page).not.toContain('/api/brain/features')
     expect(page).not.toContain('BrainFeature')
+  })
+
+  it('le code des cartes est parti : ni route, ni lecture de la table', () => {
+    const racine = process.cwd()
+    expect(existsSync(join(racine, 'src/app/api/brain/features'))).toBe(false)
+    expect(existsSync(join(racine, 'src/app/api/admin/brain-features'))).toBe(false)
+    const data = readFileSync(join(racine, 'src/lib/data.ts'), 'utf8')
+    expect(data).not.toMatch(/brain_features|brain_milestones/)
   })
 
   it('garde le lien vers le template et lit le récit chez brain-story', () => {

@@ -46,14 +46,6 @@ export const InfrastructureSchema = z.object({
   services: z.array(InfraServiceSchema),
 })
 
-export const BrainFeatureSchema = z.object({
-  icon: z.string().min(1),
-  title: BilingualSchema,
-  desc: BilingualSchema,
-})
-
-export const BrainFeaturesSchema = z.array(BrainFeatureSchema)
-
 // PTF-16 — /recit.json de brain-story. Validé avant d'être servi : un récit mal formé
 // ne s'affiche pas (la route répond 502), plutôt que de casser la page.
 const LienSchema = BilingualSchema.extend({ fr: z.string().url(), en: z.string().url() })
