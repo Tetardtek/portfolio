@@ -254,7 +254,7 @@ export function Projects({ projects, lang, stack, t }: Props) {
             >
               {tech?.img && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={tech.img} alt="" className="w-3.5 h-3.5 object-contain" />
+                <img src={tech.img} alt="" className="tech-icon w-3.5 h-3.5 object-contain" />
               )}
               {name}
               <span className="opacity-50 text-xs">({techCounts[name] ?? 0})</span>

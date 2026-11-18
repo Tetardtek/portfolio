@@ -86,3 +86,10 @@ body {
   background: var(--pink);
   color: var(--bg-base);
 }
+
+/* PTF-18 — sur le thème sombre, les logos sombres (MySQL, Express, Bash, les icônes
+   monochromes) se fondaient dans le fond : un liseré clair les détache, sans toucher
+   aux couleurs des autres. Le thème clair n'en a pas besoin. */
+:root:not([data-theme="light"]) .tech-icon {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.75)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.45));
+}

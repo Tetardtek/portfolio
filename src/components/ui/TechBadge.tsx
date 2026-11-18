@@ -16,7 +16,7 @@ export function TechBadge({ name, stack, size = 'md' }: TechBadgeProps) {
     <span className={`flex items-center gap-1 rounded-full font-mono bg-high border border-border text-cyan ${isSmall ? 'px-1.5 py-0.5 text-xs' : 'px-2 py-0.5 text-xs'}`}>
       {tech?.img && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={tech.img} alt="" className={isSmall ? 'w-3 h-3 object-contain' : 'w-3.5 h-3.5 object-contain'} />
+        <img src={tech.img} alt="" className={`tech-icon ${isSmall ? 'w-3 h-3 object-contain' : 'w-3.5 h-3.5 object-contain'}`} />
       )}
       {name}
     </span>
