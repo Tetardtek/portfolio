@@ -1,0 +1,26 @@
+# PTF-22 — l'audit planifié des dépendances de production.
+#
+# deploy.yml audite à chaque PR et à chaque déploiement, jamais entre deux. Du 30/09 au 18/11,
+# sans aucune PR, le portfolio est repassé de 0 à 4 vulnérabilités (next en critique) sans que
+# rien ne le dise. Ce passage hebdomadaire le dit : le run rougit.
+#
+# Il ne déploie rien, n'installe rien (`npm audit` lit le verrou) et n'ouvre aucune PR : la
+# montée de version reste une décision humaine (Kevin, 18/11 : « Un audit planifié qui signale »).
+name: Audit planifié des dépendances
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'   # chaque lundi, 05:17 UTC
+  workflow_dispatch:        # et à la main, depuis la forge
+
+jobs:
+  audit:
+    runs-on: vps-runner
+    steps:
+      - uses: actions/checkout@v4
+
+      # Sort en erreur (le run rougit) s'il reste une vulnérabilité haute ou critique — le seuil
+      # de deploy.yml. Rien n'est écrit sur la forge : c'est le bot Discord du brain qui lit l'état
+      # de ce run et prévient Kevin.
+      - name: Auditer
+        run: node scripts/ci/audit-planifie.cjs
