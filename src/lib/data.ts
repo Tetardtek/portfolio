@@ -1,7 +1,7 @@
 import { getPool } from './db'
 import type { Project, Technology, Infrastructure, ProjectCategory, BrainFeature } from '@/types'
 import type { RowDataPacket } from 'mysql2'
-import { adresseIcone } from './icones'
+import { imageDuSite } from './images'
 
 // ─── Projects ───────────────────────────────────────────────
 
@@ -46,7 +46,7 @@ export async function getProjects(): Promise<Project[]> {
     title: r.title,
     description: { fr: r.description_fr, en: r.description_en },
     techno: technoMap.get(r.id) ?? [],
-    img: r.img,
+    img: imageDuSite(r.img),
     link: r.link,
     github: r.github,
     featured: !!r.featured,
@@ -100,7 +100,7 @@ interface TechRow extends RowDataPacket {
 export async function getStack(): Promise<Technology[]> {
   const pool = getPool()
   const [rows] = await pool.query<TechRow[]>('SELECT * FROM technologies ORDER BY name ASC')
-  return rows.map((r) => ({ name: r.name, img: adresseIcone(r.img), category: r.category }))
+  return rows.map((r) => ({ name: r.name, img: imageDuSite(r.img), category: r.category }))
 }
 
 export async function saveStack(technologies: Technology[]): Promise<void> {
@@ -155,7 +155,7 @@ export async function getInfrastructure(): Promise<Infrastructure> {
       name: s.name,
       description: { fr: s.description_fr, en: s.description_en },
       url: s.url || undefined,
-      img: adresseIcone(s.img),
+      img: imageDuSite(s.img),
     })),
   }
 }

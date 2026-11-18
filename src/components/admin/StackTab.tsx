@@ -139,7 +139,7 @@ export function StackTab({ stack, projects, selectedTechIdx, setStack, setProjec
             </div>
             <div>
               <label className="label-xs">URL icône</label>
-              <input className={input} placeholder="https://cdn.jsdelivr.net/..." value={stack[selectedTechIdx].img} onChange={(e) => updateTech(selectedTechIdx, 'img', e.target.value)} />
+              <input className={input} placeholder="/assets/icons/nom.svg" value={stack[selectedTechIdx].img} onChange={(e) => updateTech(selectedTechIdx, 'img', e.target.value)} />
               {stack[selectedTechIdx].img && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={stack[selectedTechIdx].img} alt="" className="mt-2 w-8 h-8 object-contain" />

@@ -19,16 +19,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: ENTETES_SECURITE }]
   },
-  images: {
-    remotePatterns: [
-      { hostname: 'cdn.jsdelivr.net' },
-      { hostname: 'cdn.worldvectorlogo.com' },
-      { hostname: 'api.iconify.design' },
-      { hostname: 'unpkg.com' },
-      { hostname: 'raw.githubusercontent.com' },
-      { hostname: 'cdn.brandfetch.io' },
-    ],
-  },
+  // PTF-23 — aucun hôte tiers pour les images : elles sont toutes dans public/assets/.
 };
 
 export default nextConfig;
