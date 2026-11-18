@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
+import { connection } from 'next/server'
 import { SITE_URL } from '@/lib/seo'
 
 const inter = Inter({
@@ -34,11 +35,13 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 }
 
-export default function RootLayout({
+// PTF-20 — le nonce de la CSP change à chaque requête : toutes les pages sont rendues à la demande.
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  await connection()
   return (
     <html lang="fr" suppressHydrationWarning>
       <body className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}>

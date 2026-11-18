@@ -1,8 +1,7 @@
 import type { NextConfig } from "next";
 
-// PTF-18 — les en-têtes de sécurité que la réponse ne portait pas. Pas de
-// Content-Security-Policy ici : Next et Framer Motion posent des styles et des scripts
-// en ligne, elle demande des nonces et un essai à part.
+// PTF-18 — les en-têtes de sécurité que la réponse ne portait pas. La Content-Security-Policy
+// n'est pas ici : elle demande un nonce par requête, posé par src/proxy.ts (PTF-20).
 const ENTETES_SECURITE = [
   // Un an, ce domaine seulement (ni includeSubDomains, ni preload : les autres
   // sous-domaines ont leur propre configuration).

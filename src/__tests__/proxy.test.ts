@@ -46,6 +46,13 @@ describe('proxy', () => {
     })
   })
 
+  describe('PTF-20 — la CSP accompagne la garde', () => {
+    it('une route protégée avec token porte la CSP', () => {
+      const res = proxy(req('/admin/dashboard', 'some_token'))
+      expect(res.headers.get('Content-Security-Policy')).toContain('script-src')
+    })
+  })
+
   describe('routes protégées — avec cookie', () => {
     it('laisse passer /admin/dashboard avec token présent', () => {
       expect(isNext(proxy(req('/admin/dashboard', 'some_token')))).toBe(true)
