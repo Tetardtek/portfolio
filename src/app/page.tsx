@@ -1,5 +1,8 @@
 import { getProjects, getStack, getInfrastructure } from '@/lib/data'
 import HomeClient from './HomeClient'
+import { accueilMetadata } from '@/lib/seo'
+
+export const metadata = accueilMetadata
 
 export const dynamic = 'force-dynamic'
 
