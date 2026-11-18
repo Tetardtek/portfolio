@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { HUB_URL, HUB_NOM } from '@/lib/liens'
 
 interface Props {
   t: {
@@ -55,7 +56,13 @@ export function Contact({ t }: Props) {
       >
         <span className="font-mono text-xs text-cyan tracking-widest uppercase">{t.subtitle}</span>
         <h2 className="mt-2 text-4xl font-bold text-text">{t.title}</h2>
-        <p className="mt-4 text-muted text-sm">{t.intro}</p>
+        {/* PTF-16 — l'intro renvoie au hub pour un projet : le nom du hub y devient un lien */}
+        <p className="mt-4 text-muted text-sm">
+          {t.intro.split(HUB_NOM).flatMap((morceau, i) => i === 0 ? [morceau] : [
+            <a key={i} href={HUB_URL} target="_blank" rel="noopener noreferrer" className="text-pink hover:underline">{HUB_NOM}</a>,
+            morceau,
+          ])}
+        </p>
       </motion.div>
 
       <motion.form

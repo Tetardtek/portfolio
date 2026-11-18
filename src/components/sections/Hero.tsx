@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { HUB_URL, HUB_NOM } from '@/lib/liens'
 
 interface Props {
   t: {
@@ -26,6 +27,8 @@ function highlightTagline(text: string) {
 }
 
 const SOCIAL = [
+  // PTF-16 — le hub d'abord : c'est lui qui porte l'offre
+  { label: HUB_NOM,    href: HUB_URL,                                              color: 'var(--pink)'   },
   { label: 'GitHub',   href: 'https://github.com/Tetardtek',                      color: 'var(--pink)'   },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kevin-turnaco/',         color: 'var(--cyan)'   },
   { label: 'Discord',  href: 'https://discord.com/users/235413280103858176',       color: 'var(--purple)' },
@@ -126,7 +129,7 @@ export function Hero({ t }: Props) {
 
         {/* Social links */}
         <motion.div
-          className="flex gap-3 mt-2"
+          className="flex flex-wrap justify-center gap-3 mt-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}

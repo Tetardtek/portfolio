@@ -5,6 +5,7 @@ import { motion, useScroll, useSpring, useTransform, useMotionTemplate, AnimateP
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { LangToggle } from '@/components/ui/LangToggle'
 import type { Lang } from '@/types'
+import { HUB_URL, HUB_NOM } from '@/lib/liens'
 
 interface Props {
   lang: Lang
@@ -139,6 +140,17 @@ export function Navbar({ lang, onLangChange, nav }: Props) {
                 </li>
               )
             })}
+            {/* PTF-16 — le hub : un lien sortant, à la suite des sections */}
+            <li>
+              <a
+                href={HUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center px-3 py-1.5 font-mono text-sm text-muted hover:text-pink transition-colors"
+              >
+                {HUB_NOM} ↗
+              </a>
+            </li>
           </ul>
 
           {/* Controls */}
@@ -222,6 +234,18 @@ export function Navbar({ lang, onLangChange, nav }: Props) {
                     </motion.li>
                   )
                 })}
+                {/* PTF-16 — le hub */}
+                <li>
+                  <a
+                    href={HUB_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center justify-between px-3 py-3 rounded-btn font-mono text-base text-muted"
+                  >
+                    <span>{HUB_NOM} ↗</span>
+                  </a>
+                </li>
               </ul>
             </motion.div>
           </>
