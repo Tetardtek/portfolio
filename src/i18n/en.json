@@ -16,7 +16,11 @@
   "brain": {
     "subtitle": "My work tool",
     "title": "The Brain",
-    "description": "A system where my AI agents remember every session, every decision, every line of code. Self-hosted, versioned, distributable.",
+    "description": "The Brain is the memory of my working sessions with AI. Each session picks up from what the previous ones left behind: the decisions, the tickets, the code, what was measured. Nothing has to be explained again.",
+    "suite": [
+      "It runs at home, on two machines: the desktop, where it is built, and the laptop, which takes it on the road. Nothing is exposed to the Internet.",
+      "I steer it from Ranvier, its interface: there I see the running sessions, the work queue, the questions waiting for my decision and the commands only I can run. The AI moves forward, I decide."
+    ],
     "cta": "Learn more",
     "cta_demo": "The story",
     "cta_github": "GitHub Template"

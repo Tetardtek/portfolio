@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { Navbar } from '@/components/sections/Navbar'
 import { Footer } from '@/components/sections/Footer'
 import { BackToTop } from '@/components/ui/BackToTop'
-import type { Lang, BrainFeature, Recit } from '@/types'
+import type { Lang, Recit } from '@/types'
 import fr from '@/i18n/fr.json'
 import en from '@/i18n/en.json'
 
@@ -14,12 +14,10 @@ const translations = { fr, en }
 
 export default function BrainPage() {
   const [lang, setLang] = useState<Lang>('fr')
-  const [features, setFeatures] = useState<BrainFeature[]>([])
   const [recit, setRecit] = useState<Recit | null>(null)
   const t = translations[lang]
 
   useEffect(() => {
-    fetch('/api/brain/features').then(r => r.json()).then(setFeatures)
     // PTF-16 — le récit vient de brain-story ; s'il est indisponible, la section ne s'affiche pas
     fetch('/api/brain/recit').then(r => (r.ok ? r.json() : null)).then(setRecit).catch(() => setRecit(null))
   }, [])
@@ -42,9 +40,15 @@ export default function BrainPage() {
             <h1 className="mt-3 text-5xl md:text-6xl font-bold text-gradient">
               {t.brain.title}
             </h1>
-            <p className="mt-6 text-muted text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
-              {t.brain.description}
-            </p>
+            {/* PTF-25 — la présentation : trois paragraphes, le texte validé par Kevin (aucun chiffre saisi) */}
+            <div className="mt-8 max-w-2xl mx-auto text-left flex flex-col gap-5">
+              <p className="text-text text-lg md:text-xl leading-relaxed">{t.brain.description}</p>
+              {t.brain.suite.map((paragraphe) => (
+                <p key={paragraphe} className="text-muted text-base md:text-lg leading-relaxed">
+                  {paragraphe}
+                </p>
+              ))}
+            </div>
             <div className="flex flex-wrap justify-center gap-3 mt-8">
               <a
                 href="https://story.tetardtek.com"
@@ -71,28 +75,6 @@ export default function BrainPage() {
             </div>
           </motion.div>
         </section>
-
-        {/* Features grid */}
-        {features.length > 0 && (
-          <section className="px-6 max-w-5xl mx-auto py-16">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {features.map((feat, i) => (
-                <motion.div
-                  key={i}
-                  className="glass p-6"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08, duration: 0.4 }}
-                >
-                  <div className="text-2xl mb-3">{feat.icon}</div>
-                  <h3 className="font-mono font-bold text-pink text-sm mb-2">{feat.title[lang]}</h3>
-                  <p className="text-muted text-sm leading-relaxed">{feat.desc[lang]}</p>
-                </motion.div>
-              ))}
-            </div>
-          </section>
-        )}
 
         {/* Le récit — PTF-16 : tenu par brain-story (story.tetardtek.com), plus saisi à la main */}
         {recit && (

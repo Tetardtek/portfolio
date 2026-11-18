@@ -16,7 +16,11 @@
   "brain": {
     "subtitle": "Mon outil de travail",
     "title": "The Brain",
-    "description": "Un système où mes agents IA se souviennent de chaque session, chaque décision, chaque ligne de code. Self-hosted, versionné, distribuable.",
+    "description": "Le Brain est la mémoire de mes sessions de travail avec l'IA. Chaque session repart de ce que les précédentes ont laissé : les décisions, les fiches, le code, ce qui a été mesuré. Rien n'est à réexpliquer.",
+    "suite": [
+      "Il tourne chez moi, sur deux machines : le poste fixe, où il se construit, et le portable, qui l'emmène en déplacement. Rien n'est exposé sur Internet.",
+      "Je le pilote depuis Ranvier, son interface : j'y vois les sessions en cours, la file de travail, les questions qui attendent ma décision et les commandes que je suis seul à lancer. L'IA avance, je tranche."
+    ],
     "cta": "En savoir plus",
     "cta_demo": "Le récit",
     "cta_github": "Template GitHub"
