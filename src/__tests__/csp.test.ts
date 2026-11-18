@@ -1,4 +1,6 @@
 // PTF-20 — la CSP doit exister sur les pages, et ne jamais laisser 'unsafe-inline' aux scripts.
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { NextRequest } from 'next/server'
 import { proxy, config } from '@/proxy'
 import { construireCsp } from '@/lib/csp'
@@ -55,6 +57,14 @@ describe('la Content-Security-Policy', () => {
     for (const p of ['/_next/static/x.js', '/api/contact']) {
       expect(couvre(p)).toBe(false)
     }
+  })
+
+  // Ajouté à la relecture : une page prérendue (statique) porte des scripts SANS nonce, que la CSP
+  // bloquerait — le site s'afficherait sans s'animer ni répondre. Le layout racine doit rester rendu
+  // à la demande tant que la CSP porte un nonce.
+  it('le layout racine est rendu à la demande (sinon les scripts n’ont pas de nonce)', () => {
+    const layout = readFileSync(join(process.cwd(), 'src/app/layout.tsx'), 'utf8')
+    expect(layout).toMatch(/^\s*await connection\(\)/m)
   })
 
   it('la CSP ne desserre pas la garde : /admin/dashboard sans cookie redirige toujours', () => {
