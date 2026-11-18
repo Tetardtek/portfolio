@@ -13,15 +13,20 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-mono',
 })
 
+// PTF-19 — le titre et la description choisis par Kevin le 18/11 (formulaire #88) : le titre reprend
+// les mots du hero, la description dit ce que la page montre (« ce qui tourne en production »).
+const TITRE = 'Kevin Turnaco — Développeur full-stack & infra'
+const DESCRIPTION = 'Portfolio de Kevin Turnaco (Tetardtek), développeur full-stack & infra : ce qui tourne en production, projets, stack, infrastructure.'
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Kevin Turnaco — Développeur web full-stack',
-  description: 'Portfolio de Kevin Turnaco, développeur web full-stack autodidacte passionné de DevOps et Linux.',
+  title: TITRE,
+  description: DESCRIPTION,
   keywords: ['développeur web', 'full-stack', 'React', 'Next.js', 'TypeScript', 'DevOps'],
   authors: [{ name: 'Kevin Turnaco' }],
   openGraph: {
-    title: 'Kevin Turnaco — Développeur web full-stack',
-    description: 'Portfolio de Kevin Turnaco, développeur web full-stack autodidacte.',
+    title: TITRE,
+    description: DESCRIPTION,
     url: 'https://portfolio.tetardtek.com',
     siteName: 'Kevin Turnaco',
     type: 'website',

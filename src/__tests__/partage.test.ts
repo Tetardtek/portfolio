@@ -35,6 +35,16 @@ describe('l’image de partage', () => {
   })
 })
 
+describe('l’accueil — les mots choisis par Kevin (formulaire #88)', () => {
+  it('le titre reprend le hero, la description dit ce qui tourne en production', () => {
+    const layout = source('layout.tsx')
+    expect(layout).toContain("const TITRE = 'Kevin Turnaco — Développeur full-stack & infra'")
+    expect(layout).toContain('ce qui tourne en production')
+    // l'ancien positionnement ne revient pas par une des variantes (og, twitter)
+    expect(layout).not.toMatch(/développeur web full-stack|autodidacte/i)
+  })
+})
+
 describe('robots.txt', () => {
   const r = robots()
   const regle = Array.isArray(r.rules) ? r.rules[0] : r.rules
