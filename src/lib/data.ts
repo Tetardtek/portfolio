@@ -1,6 +1,7 @@
 import { getPool } from './db'
 import type { Project, Technology, Infrastructure, ProjectCategory, BrainFeature } from '@/types'
 import type { RowDataPacket } from 'mysql2'
+import { adresseIcone } from './icones'
 
 // ─── Projects ───────────────────────────────────────────────
 
@@ -99,7 +100,7 @@ interface TechRow extends RowDataPacket {
 export async function getStack(): Promise<Technology[]> {
   const pool = getPool()
   const [rows] = await pool.query<TechRow[]>('SELECT * FROM technologies ORDER BY name ASC')
-  return rows.map((r) => ({ name: r.name, img: r.img, category: r.category }))
+  return rows.map((r) => ({ name: r.name, img: adresseIcone(r.img), category: r.category }))
 }
 
 export async function saveStack(technologies: Technology[]): Promise<void> {
@@ -154,7 +155,7 @@ export async function getInfrastructure(): Promise<Infrastructure> {
       name: s.name,
       description: { fr: s.description_fr, en: s.description_en },
       url: s.url || undefined,
-      img: s.img,
+      img: adresseIcone(s.img),
     })),
   }
 }
