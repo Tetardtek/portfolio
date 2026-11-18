@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import type { Project, Technology, Lang } from '@/types'
 import { TechBadgeList } from '@/components/ui/TechBadge'
+import { regrouperProjets } from '@/lib/projets'
 
 interface Props {
   projects: Project[]
@@ -17,6 +18,7 @@ interface Props {
     code: string
     filter_all: string
     ecosystem_label: string
+    tools_label: string
     formation_label: string
     formation_toggle: string
     formation_hide: string
@@ -31,6 +33,22 @@ function ArchivedBadge({ label }: { label: string }) {
     <span className="ml-2 align-middle px-2 py-0.5 rounded-full border border-border text-muted font-mono text-[10px] uppercase tracking-wider">
       {label}
     </span>
+  )
+}
+
+// PTF-16 — un projet sans image (un démon, un outil sans écran) : pas d'image cassée, un fond
+// aux couleurs du site et son nom. `petit` : la vignette d'une ligne compacte (l'initiale).
+function SansImage({ titre, petit }: { titre: string; petit?: boolean }) {
+  return (
+    <div
+      aria-hidden
+      className="absolute inset-0 flex items-center justify-center"
+      style={{ background: 'linear-gradient(135deg, var(--bg-high), var(--bg-card))' }}
+    >
+      <span className={`font-mono font-bold text-gradient ${petit ? 'text-xl' : 'text-2xl tracking-wide'}`}>
+        {petit ? titre.charAt(0) : titre}
+      </span>
+    </div>
   )
 }
 
@@ -55,14 +73,20 @@ function FeaturedCard({ project, t, lang, stack, large }: { project: Project; t:
     >
       {/* Image */}
       <div className={`relative overflow-hidden bg-high shrink-0 ${large ? 'h-56' : 'h-40'}`}>
-        <Image
-          src={project.img}
-          alt={project.title}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-60" />
+        {project.img ? (
+          <>
+            <Image
+              src={project.img}
+              alt={project.title}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-60" />
+          </>
+        ) : (
+          <SansImage titre={project.title} />
+        )}
       </div>
 
       {/* Content */}
@@ -142,7 +166,9 @@ function CompactCard({ project, t, lang, stack, delay }: { project: Project; t: 
       <div className="flex items-center gap-4 p-4 group">
         {/* Miniature */}
         <div className="relative w-14 h-14 rounded-btn overflow-hidden bg-high shrink-0">
-          <Image src={project.img} alt={project.title} fill sizes="56px" className="object-cover" />
+          {project.img
+            ? <Image src={project.img} alt={project.title} fill sizes="56px" className="object-cover" />
+            : <SansImage titre={project.title} petit />}
         </div>
 
         {/* Infos */}
@@ -221,11 +247,10 @@ export function Projects({ projects, lang, stack, t }: Props) {
   const [filter, setFilter] = useState<string | null>(null)
   const [showFormation, setShowFormation] = useState(false)
 
-  const filtered = filter ? mainProjects.filter((p) => p.techno.includes(filter)) : mainProjects
-  const featured = filtered
-    .filter((p) => p.featured)
-    .sort((a, b) => (b.spotlight ? 1 : 0) - (a.spotlight ? 1 : 0))
-  const compact = filtered.filter((p) => !p.featured)
+  // PTF-16 — la catégorie décide du groupe (src/lib/projets.ts)
+  const { ecosysteme, jeuxEtOutils } = regrouperProjets(mainProjects, filter)
+  const featured = ecosysteme.cartes
+  const compact = ecosysteme.lignes
 
   return (
     <section id="projects" className="py-24 px-6 max-w-6xl mx-auto">
@@ -288,12 +313,36 @@ export function Projects({ projects, lang, stack, t }: Props) {
         </div>
       )}
 
-      {/* Compact — tool projects */}
+      {/* Écosystème — lignes compactes */}
       {compact.length > 0 && (
         <div className="flex flex-col gap-3 mb-8">
           {compact.map((project, i) => (
             <CompactCard key={project.id} project={project} t={t} lang={lang} stack={stack} delay={i * 0.06} />
           ))}
+        </div>
+      )}
+
+      {/* Jeux et outils — PTF-16 : un groupe à part, qui ne se présente pas comme des tenants */}
+      {(jeuxEtOutils.cartes.length > 0 || jeuxEtOutils.lignes.length > 0) && (
+        <div className="mt-12">
+          <div className="flex items-center gap-3 mb-6">
+            <span className="font-mono text-xs text-cyan uppercase tracking-wider">{t.tools_label}</span>
+            <div className="flex-1 h-px bg-border" />
+          </div>
+          {jeuxEtOutils.cartes.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8 auto-rows-auto">
+              {jeuxEtOutils.cartes.map((project) => (
+                <FeaturedCard key={project.id} project={project} t={t} lang={lang} stack={stack} />
+              ))}
+            </div>
+          )}
+          {jeuxEtOutils.lignes.length > 0 && (
+            <div className="flex flex-col gap-3 mb-8">
+              {jeuxEtOutils.lignes.map((project, i) => (
+                <CompactCard key={project.id} project={project} t={t} lang={lang} stack={stack} delay={i * 0.06} />
+              ))}
+            </div>
+          )}
         </div>
       )}
 
