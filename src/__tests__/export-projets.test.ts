@@ -49,3 +49,13 @@ describe('data/projets-affiches.json', () => {
     expect(JSON.stringify(construire(e.projets, e.releve_le), null, 2) + '\n').toBe(texte)
   })
 })
+
+describe('le déploiement', () => {
+  it('une fusion qui ne change que data/ ne redéploie pas ; une PR reste vérifiée', () => {
+    const flux = readFileSync(join(process.cwd(), '.gitea/workflows/deploy.yml'), 'utf8')
+    const pousse = flux.slice(flux.indexOf('  push:'), flux.indexOf('  pull_request:'))
+    const pr = flux.slice(flux.indexOf('  pull_request:'), flux.indexOf('jobs:'))
+    expect(pousse).toMatch(/paths-ignore:\s*\n\s*- 'data\/\*\*'/)
+    expect(pr).not.toMatch(/paths-ignore/)
+  })
+})
