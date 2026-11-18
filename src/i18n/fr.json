@@ -37,10 +37,13 @@
     "title": "Stack",
     "subtitle": "Technologies & outils",
     "categories": {
-      "language": "Langages",
-      "framework": "Frameworks & libs",
+      "languages": "Langages",
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "DB": "Bases de données",
       "devops": "DevOps & sécurité",
-      "tool": "Outils",
+      "tools": "Outils",
+      "AI": "IA",
       "os": "Environnement"
     }
   },
@@ -53,6 +56,7 @@
     "subtitle": "On se parle ?",
     "intro": "Un projet, une question, un café virtuel — je réponds en personne.",
     "name": "Nom",
+    "name_placeholder": "Votre nom",
     "email": "Email",
     "message": "Message",
     "send": "Envoyer",

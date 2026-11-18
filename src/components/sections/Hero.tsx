@@ -12,7 +12,7 @@ interface Props {
   }
 }
 
-const KEYWORDS = ['code', 'DevOps', 'Linux', 'opportunité', 'opportunity']
+const KEYWORDS = ['Code', 'DevOps', 'Linux']
 
 function highlightTagline(text: string) {
   const parts = text.split(new RegExp(`(${KEYWORDS.join('|')})`, 'g'))

@@ -71,7 +71,7 @@ export function Stack({ stack, techCounts, t }: Props) {
                       src={tech.img}
                       alt={tech.name}
                       fill
-                      className="object-contain"
+                      className="object-contain tech-icon"
                     />
                   </div>
                   <span className="font-mono text-xs text-muted text-center leading-tight group-hover:text-text transition-colors">

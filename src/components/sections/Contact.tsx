@@ -9,6 +9,7 @@ interface Props {
     subtitle: string
     intro: string
     name: string
+    name_placeholder: string
     email: string
     message: string
     send: string
@@ -65,24 +66,28 @@ export function Contact({ t }: Props) {
         viewport={{ once: true }}
       >
         <div>
-          <label className="block font-mono text-xs text-purple mb-2 uppercase tracking-wide">
+          <label htmlFor="contact-name" className="block font-mono text-xs text-purple mb-2 uppercase tracking-wide">
             {t.name}
           </label>
           <input
+            id="contact-name"
+            autoComplete="name"
             type="text"
             required
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             className={inputClass}
-            placeholder="Kevin Turnaco"
+            placeholder={t.name_placeholder}
           />
         </div>
 
         <div>
-          <label className="block font-mono text-xs text-purple mb-2 uppercase tracking-wide">
+          <label htmlFor="contact-email" className="block font-mono text-xs text-purple mb-2 uppercase tracking-wide">
             {t.email}
           </label>
           <input
+            id="contact-email"
+            autoComplete="email"
             type="email"
             required
             value={form.email}
@@ -93,10 +98,11 @@ export function Contact({ t }: Props) {
         </div>
 
         <div>
-          <label className="block font-mono text-xs text-purple mb-2 uppercase tracking-wide">
+          <label htmlFor="contact-message" className="block font-mono text-xs text-purple mb-2 uppercase tracking-wide">
             {t.message}
           </label>
           <textarea
+            id="contact-message"
             required
             rows={5}
             value={form.message}
