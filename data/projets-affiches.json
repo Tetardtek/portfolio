@@ -1,0 +1,166 @@
+{
+  "releve_le": "2026-11-18",
+  "source": "table projects de la base de prod (sql/export/projets-affiches.sql)",
+  "projets": [
+    {
+      "id": "superoauth",
+      "titre": "SuperOAuth",
+      "categorie": "ecosystem",
+      "archive": false,
+      "en_avant": true,
+      "lien": "https://superoauth.tetardtek.com",
+      "depot": "https://github.com/Tetardtek/Super-OAuth",
+      "rang": 0
+    },
+    {
+      "id": "tetardpg",
+      "titre": "TetaRdPG",
+      "categorie": "ecosystem",
+      "archive": true,
+      "en_avant": true,
+      "lien": "",
+      "depot": "",
+      "rang": 1
+    },
+    {
+      "id": "clickerz",
+      "titre": "Clickerz",
+      "categorie": "ecosystem",
+      "archive": true,
+      "en_avant": true,
+      "lien": "",
+      "depot": "",
+      "rang": 2
+    },
+    {
+      "id": "sakuin",
+      "titre": "Sakuin",
+      "categorie": "ecosystem",
+      "archive": false,
+      "en_avant": true,
+      "lien": "https://sakuin.tetardtek.com",
+      "depot": "",
+      "rang": 3
+    },
+    {
+      "id": "origins-digital",
+      "titre": "Origin's Digital",
+      "categorie": "ecosystem",
+      "archive": true,
+      "en_avant": true,
+      "lien": "",
+      "depot": "",
+      "rang": 4
+    },
+    {
+      "id": "synapse",
+      "titre": "Synapse",
+      "categorie": "ecosystem",
+      "archive": true,
+      "en_avant": true,
+      "lien": "",
+      "depot": "https://github.com/Tetardtek/synapse-template",
+      "rang": 5
+    },
+    {
+      "id": "portfolio-v2",
+      "titre": "Portfolio v2",
+      "categorie": "tool",
+      "archive": false,
+      "en_avant": false,
+      "lien": "https://portfolio.tetardtek.com",
+      "depot": "https://github.com/Tetardtek/portfolio",
+      "rang": 6
+    },
+    {
+      "id": "stupeflix",
+      "titre": "Stupeflix",
+      "categorie": "formation",
+      "archive": false,
+      "en_avant": false,
+      "lien": "",
+      "depot": "https://github.com/WildCodeSchool-2023-09/JS-RemoteFR-jurascripts-P2-Stupeflix",
+      "rang": 7
+    },
+    {
+      "id": "loreal",
+      "titre": "L'Oréal Professionnel",
+      "categorie": "formation",
+      "archive": false,
+      "en_avant": false,
+      "lien": "",
+      "depot": "https://github.com/Batsave/Hackathon-2",
+      "rang": 8
+    },
+    {
+      "id": "xmass-click",
+      "titre": "Xmass Click",
+      "categorie": "formation",
+      "archive": false,
+      "en_avant": false,
+      "lien": "",
+      "depot": "https://github.com/Batsave/Xmass-Click",
+      "rang": 9
+    },
+    {
+      "id": "toutdoux",
+      "titre": "Toutdoux",
+      "categorie": "formation",
+      "archive": false,
+      "en_avant": false,
+      "lien": "",
+      "depot": "",
+      "rang": 10
+    },
+    {
+      "id": "jurascript",
+      "titre": "JuraScript",
+      "categorie": "formation",
+      "archive": false,
+      "en_avant": false,
+      "lien": "",
+      "depot": "",
+      "rang": 11
+    },
+    {
+      "id": "dofus-adventure",
+      "titre": "Dofus Adventure",
+      "categorie": "tool",
+      "archive": false,
+      "en_avant": true,
+      "lien": "https://dofus-adventure.tetardtek.com",
+      "depot": "",
+      "rang": 12
+    },
+    {
+      "id": "wow-survivor",
+      "titre": "WoW Survivor",
+      "categorie": "tool",
+      "archive": false,
+      "en_avant": true,
+      "lien": "https://wow-survivors.tetardtek.com",
+      "depot": "",
+      "rang": 13
+    },
+    {
+      "id": "liseur",
+      "titre": "Liseur",
+      "categorie": "tool",
+      "archive": false,
+      "en_avant": false,
+      "lien": "",
+      "depot": "",
+      "rang": 14
+    },
+    {
+      "id": "regie",
+      "titre": "Régie",
+      "categorie": "tool",
+      "archive": false,
+      "en_avant": false,
+      "lien": "",
+      "depot": "",
+      "rang": 15
+    }
+  ]
+}
