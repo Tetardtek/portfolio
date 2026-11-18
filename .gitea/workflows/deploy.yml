@@ -15,6 +15,10 @@ name: Vérifier et déployer
 on:
   push:
     branches: [main]
+    # PTF-24 — une fusion qui ne change que l'export des projets (data/, lu par le brain, par aucun
+    # code du site) ne redéploie pas la prod. La PR, elle, est toujours vérifiée (le test tient le fichier).
+    paths-ignore:
+      - 'data/**'
   pull_request:
     branches: [main, dev/autonome]
 
